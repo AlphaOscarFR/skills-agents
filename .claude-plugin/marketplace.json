@@ -419,6 +419,27 @@
       "skills": [
         "."
       ]
+    },
+    {
+      "name": "modern-web-guidance",
+      "description": "Google Chrome's modern web guidance: searches 200+ vanilla HTML/CSS/JS guides (dialogs, popovers, anchor positioning, view transitions, forms, a11y, CWV, security, built-in AI) through an npx CLI, plus a Manifest V3 chrome-extensions skill. CLI is unpinned (@latest) and sends telemetry unless DISABLE_TELEMETRY=1.",
+      "category": "web-platform",
+      "tags": [
+        "web",
+        "html",
+        "css",
+        "javascript",
+        "frontend",
+        "chrome-extensions"
+      ],
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/GoogleChrome/modern-web-guidance",
+      "source": {
+        "source": "github",
+        "repo": "GoogleChrome/modern-web-guidance",
+        "ref": "main",
+        "sha": "4dd968349e54ca45a05dd5c818fb035c9054b022"
+      }
     }
   ]
 }

@@ -184,6 +184,21 @@ Reviewed on 2026-10-26 at 6743a34 (skill 4.7.1, engine 0.1.17):
 - Installed size is 2.2 MB, with a 1.1 MB font index and a 550 KB browser script. Always-on cost is about 2,200 tokens. One invocation costs about 5,900 tokens.
 - Maintenance risk: upstream releases a new engine every few days. An old pin works only while its engine release stays published.
 
+### Web platform
+
+| Plugin | What it adds | Upstream | License |
+| --- | --- | --- | --- |
+| `modern-web-guidance` | Google Chrome's guidance for current HTML, CSS and client-side JS. The skill calls an `npx` CLI that searches 209 short vanilla guides and returns the matching ones. Topics include `closedby` dialogs, popovers, anchor positioning, view transitions, forms, accessibility, Core Web Vitals, sanitization and built-in AI. Each guide states its Baseline status and a fallback. A second skill, `chrome-extensions`, covers Manifest V3 and Chrome Web Store publishing. | [GoogleChrome/modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | Apache-2.0 |
+
+Reviewed on 2026-11-16 at 4dd9683 (release v1.0.0):
+
+- An isolated marketplace install contained 2 skills, no hooks, agents or MCP servers. Always-on cost is about 700 tokens. One invocation costs about 3,400 tokens (`modern-web-guidance`) or 9,800 tokens (`chrome-extensions`).
+- `search "light dismiss dialog"` returned `light-dismiss-a-dialog` first, in about 1 s. `retrieve` returned the guide with `closedby="any"` and `::backdrop` styling.
+- The pin covers only `SKILL.md`. The skill runs `npx -y modern-web-guidance@latest`, so the CLI and guide corpus are unpinned and download from npm (16 MB unpacked) on first use. Node 22 or later.
+- Telemetry is on by default. A detached watchdog process posts each search query text, the retrieved guide IDs, OS, the detected agent and bucketed latency to `play.googleapis.com`. Set `DISABLE_TELEMETRY=1` in your shell profile to turn it off.
+- The skill tells the agent to run it first for all HTML/CSS/JS work and to end each response with a `### Modern Web Guidance` disclosure section.
+- Not tested: `legacy-scan` and the `chrome-extensions` skill.
+
 ## Rejected
 
 Reviewed in full and left out. Each one was installed, read, and where possible run.
