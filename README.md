@@ -199,6 +199,14 @@ Reviewed on 2026-11-16 at 4dd9683 (release v1.0.0). Bumped on 2026-11-27 to 2b4a
 - The skill tells the agent to run it first for all HTML/CSS/JS work and to end each response with a `### Modern Web Guidance` disclosure section.
 - Not tested: `legacy-scan` and the `chrome-extensions` skill.
 
+## Self-hosted services
+
+Local backends that skills and MCP servers can call instead of a paid cloud API. Not plugins: nothing here is in `marketplace.json`. Each one runs upstream's prebuilt images, pinned by digest.
+
+| Service | What it gives | Folder | Upstream | License |
+| --- | --- | --- | --- | --- |
+| Firecrawl | Scrape, crawl, map and search API on `127.0.0.1:3002`, no account or credits. Works with `firecrawl-mcp` and the JS SDK. No Fire-engine anti-bot; AI extraction needs your own model. | [`self-hosted/firecrawl`](self-hosted/firecrawl/README.md) | [firecrawl/firecrawl](https://github.com/firecrawl/firecrawl) | AGPL-3.0 |
+
 ## Rejected
 
 Reviewed in full and left out. Each one was installed, read, and where possible run.
