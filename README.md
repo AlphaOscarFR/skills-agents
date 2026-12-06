@@ -196,7 +196,7 @@ Review results for `static-analysis`, measured on 2026-12-06 at 149d7b2 (plugin 
 
 Known issues:
 
-- `skills/semgrep/scripts/run-scans.sh` line 556 lets the shell expand include globs against the current directory. From a project root with a top-level `manage.py`, `--include=*.py` became `--include=manage.py`: the same scan found 0 issues and still reported success. Any root `main.go`, `setup.py`, `next.config.js` or `vite.config.ts` triggers it. Until upstream fixes it, run the scan from a directory with no source files, and distrust a low `filesScanned` in `scans.json`. To be reported upstream.
+- `skills/semgrep/scripts/run-scans.sh` line 556 lets the shell expand include globs against the current directory. From a project root with a top-level `manage.py`, `--include=*.py` became `--include=manage.py`: the same scan found 0 issues and still reported success. Any root `main.go`, `setup.py`, `next.config.js` or `vite.config.ts` triggers it. Until upstream fixes it, run the scan from a directory with no source files, and distrust a low `filesScanned` in `scans.json`. Fix submitted upstream as [trailofbits/skills#545](https://github.com/trailofbits/skills/pull/545); re-pin once it merges.
 - The semgrep skill points to `semgrep-rule-creator` and `variant-analysis`, which are separate Trail of Bits plugins and not in this entry.
 - CC-BY-SA-4.0 is share-alike. This catalog only references the repo, so nothing here is bound by it; do not paste upstream text into this README.
 
