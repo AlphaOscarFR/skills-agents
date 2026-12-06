@@ -10,7 +10,7 @@ Every candidate is reviewed before it enters the catalog. Entries that are gener
 Register the marketplace once per machine, or per project with `--scope project`:
 
 ```bash
-claude plugin marketplace add aorfevre/skills-agents
+claude plugin marketplace add AlphaOscarFR/skills-agents
 ```
 
 Install a plugin by name:
@@ -25,7 +25,7 @@ To pin the marketplace in a project for every collaborator, add it to `.claude/s
 {
   "extraKnownMarketplaces": {
     "skills-agents": {
-      "source": { "source": "github", "repo": "aorfevre/skills-agents" }
+      "source": { "source": "github", "repo": "AlphaOscarFR/skills-agents" }
     }
   },
   "enabledPlugins": {
@@ -35,6 +35,24 @@ To pin the marketplace in a project for every collaborator, add it to `.claude/s
 ```
 
 To have a plugin in every project without a per-project entry, put the same two keys in `~/.claude/settings.json`, or install at user scope (the default): `claude plugin install <name>@skills-agents --scope user`. Prefer this over `--scope local`, which records one install for each project and worktree.
+
+## Core and extra
+
+[`profiles.json`](profiles.json) puts every catalog plugin in one of two tiers:
+
+- **core**: enabled in every AlphaOscarFR repo and on every machine. Kept small: each enabled plugin costs always-on context in every session.
+- **extra**: enabled only by the repos that name it, for example `seo` in a marketing site or `hyperframes` in a video project.
+
+gb-companion reads `profiles.json` to keep machines and repos in sync. A new core plugin reaches every repo through that sync; a new extra plugin reaches only the repos that add it.
+
+`scripts/profile-settings.sh` prints the settings fragment for core plus the extras you name. Merge it into a repo's `.claude/settings.json`:
+
+```bash
+scripts/profile-settings.sh              # core only
+scripts/profile-settings.sh seo ai-seo   # core + two extras
+```
+
+`scripts/check-profiles.sh` fails when a catalog plugin is in no tier, is listed twice, or a tier names a plugin that is not in the catalog.
 
 ## Catalog
 
@@ -289,7 +307,7 @@ Reviewed in full and left out. Each one was installed, read, and where possible 
 1. Install the candidate from its repo and read every `SKILL.md`. Run its scripts.
 2. Score it on substance, actionability, restraint, maintenance risk and overlap with what is already here.
 3. Add one entry to `.claude-plugin/marketplace.json`. Set `source.sha` to the current upstream HEAD. Use a `skills` array when the `SKILL.md` files are not under `skills/` or at the repo root. Use `git-subdir` when the plugin is a subfolder.
-4. Run `claude plugin validate .`.
+4. Add its name to `core` or `extra` in `profiles.json`, then run `claude plugin validate .` and `scripts/check-profiles.sh`.
 5. Add a row to this README, in the catalog or in the rejected table.
 
 ## Refresh pins

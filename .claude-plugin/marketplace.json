@@ -2,8 +2,8 @@
   "name": "skills-agents",
   "description": "Curated Claude Code skills, referenced from their upstream repos and pinned to a commit.",
   "owner": {
-    "name": "aorfevre",
-    "url": "https://github.com/aorfevre"
+    "name": "AlphaOscarFR",
+    "url": "https://github.com/AlphaOscarFR"
   },
   "plugins": [
     {
