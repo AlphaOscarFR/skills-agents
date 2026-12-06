@@ -10,7 +10,7 @@ Every candidate is reviewed before it enters the catalog. Entries that are gener
 Register the marketplace once per machine, or per project with `--scope project`:
 
 ```bash
-claude plugin marketplace add aorfevre/skills-agents
+claude plugin marketplace add AlphaOscarFR/skills-agents
 ```
 
 Install a plugin by name:
@@ -25,7 +25,7 @@ To pin the marketplace in a project for every collaborator, add it to `.claude/s
 {
   "extraKnownMarketplaces": {
     "skills-agents": {
-      "source": { "source": "github", "repo": "aorfevre/skills-agents" }
+      "source": { "source": "github", "repo": "AlphaOscarFR/skills-agents" }
     }
   },
   "enabledPlugins": {
@@ -33,6 +33,28 @@ To pin the marketplace in a project for every collaborator, add it to `.claude/s
   }
 }
 ```
+
+To have a plugin in every project without a per-project entry, put the same two keys in `~/.claude/settings.json`, or install at user scope (the default): `claude plugin install <name>@skills-agents --scope user`. Prefer this over `--scope local`, which records one install for each project and worktree.
+
+## Core and extra
+
+[`profiles.json`](profiles.json) puts every catalog plugin in one of two tiers:
+
+- **core**: enabled in every AlphaOscarFR repo and on every machine. Kept small: each enabled plugin costs always-on context in every session.
+- **extra**: enabled only by the repos that name it, for example `seo` in a marketing site or `hyperframes` in a video project.
+
+gb-companion reads `profiles.json` to keep machines and repos in sync. A new core plugin reaches every repo through that sync; a new extra plugin reaches only the repos that add it.
+
+The sync also writes `env` from `profiles.json` into the settings `env` block, which Claude Code passes to every session and the commands it runs. It currently sets `DISABLE_TELEMETRY=1`, because the core `modern-web-guidance` CLI sends each search query to Google unless it is set. Each `env` key needs a matching `envReasons` entry saying why it is there.
+
+`scripts/profile-settings.sh` prints the settings fragment for core plus the extras you name. Merge it into a repo's `.claude/settings.json`:
+
+```bash
+scripts/profile-settings.sh              # core only
+scripts/profile-settings.sh seo ai-seo   # core + two extras
+```
+
+`scripts/check-profiles.sh` fails when a catalog plugin is in no tier, is listed twice, a tier names a plugin that is not in the catalog, or an `env` key has no `envReasons` entry.
 
 ## Catalog
 
@@ -136,6 +158,19 @@ Known issues:
 - `claude plugin details` estimates about 2,000 always-on tokens for each cut, but the skill descriptions are only 38 to 78 tokens. The estimate for the whole 27-skill plugin is about 3,600. The cause of the gap is not confirmed. Install only the cuts you use.
 - `tdd` in the same pack calls `codebase-design`. Install both if you add `tdd` from the official listing.
 
+One single-skill cut from [obra/superpowers](https://github.com/obra/superpowers). The cut brings no hooks: the `SessionStart` hook and `using-superpowers` sit at the repo root and are not pulled in.
+
+| Plugin | What it adds | Upstream | License |
+| --- | --- | --- | --- |
+| `verification-before-completion` | 580 words. Before any "done", "passing" or "fixed" claim: name the command that proves it, run it, read the output, then claim. A table of what counts as proof and what does not; "the subagent said it worked" is not proof, check the diff. Red-green-revert for regression tests. | [skills/verification-before-completion](https://github.com/obra/superpowers/tree/main/skills/verification-before-completion) | MIT |
+
+Reviewed on 2026-12-06 at 22f0b46. `SKILL.md` only: no scripts, no links to other skills or files. Always-on cost is about 50 tokens; one invocation is about 770.
+
+Known issues:
+
+- The description matches every success claim, commit and PR, so it fires often. It overlaps a "run the checks before you say done" rule in a CLAUDE.md, but adds the proof table.
+- The tone is harsh: it calls a skipped check "lying".
+
 ### Code review
 
 | Plugin | What it adds | Upstream | License |
@@ -166,7 +201,24 @@ Known issues:
 |---|---|---|---|
 | `security-audit` | Multi-phase security audit run by the coding agent before a release: reconnaissance, hunting by attack class, validation and a JSON findings report checked by two local Node.js validators. | [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill/tree/main/skills/security-audit) | MIT |
 
+| `static-analysis` | Trail of Bits. Runs real SAST tools: CodeQL taint tracking and Semgrep with curated rulesets (including Trail of Bits rules), merges the results into SARIF, and a third skill parses SARIF. It gives `security-audit` tool output to validate; the two do not overlap. | [trailofbits/skills](https://github.com/trailofbits/skills/tree/main/plugins/static-analysis) | CC-BY-SA-4.0 |
+
 Reviewed on 2026-10-26 at c1c8a8c: Markdown guides plus `validate-findings.cjs` and `validate-coverage-ledger.cjs` (fs/path only, no network, no install scripts or hooks).
+
+Review results for `static-analysis`, measured on 2026-12-06 at 149d7b2 (plugin 1.5.1) with semgrep 1.188.0:
+
+- An isolated marketplace install contained 3 skills (`codeql`, `semgrep`, `sarif-parsing`), no hooks, agents or MCP servers. Always-on cost is about 350 to 400 tokens. One invocation costs about 2,800 to 3,400 tokens before references.
+- It also ships two Workflow scripts, `/static-analysis:semgrep-scan` and `/static-analysis:codeql-build`. The semgrep workflow skips the ruleset approval step that the skill asks for.
+- Upstream tests: `run_workflow_tests.sh` passed all assertions; `run_scan_tests.sh` passed 103 of 104. The one failure is the include-glob bug below.
+- A scratch Flask app with a planted SQL injection, scanned from outside the project: found `tainted-sql-string` and `sql-injection-db-cursor-execute`; `merge_sarif.py` merged 5 SARIF files into 2 findings. About 9.5 s.
+- Needs semgrep and/or the CodeQL CLI, plus `jq` and `uv`. It installs nothing; it prints install hints. Every semgrep call passes `--metrics=off`. It still uses the network: `p/*` rulesets from semgrep.dev, third-party rule repos cloned at runtime, CodeQL packs from GHCR.
+- Not tested: CodeQL and Semgrep Pro.
+
+Known issues:
+
+- `skills/semgrep/scripts/run-scans.sh` line 556 lets the shell expand include globs against the current directory. From a project root with a top-level `manage.py`, `--include=*.py` became `--include=manage.py`: the same scan found 0 issues and still reported success. Any root `main.go`, `setup.py`, `next.config.js` or `vite.config.ts` triggers it. Until upstream fixes it, run the scan from a directory with no source files, and distrust a low `filesScanned` in `scans.json`. Fix submitted upstream as [trailofbits/skills#545](https://github.com/trailofbits/skills/pull/545); re-pin once it merges.
+- The semgrep skill points to `semgrep-rule-creator` and `variant-analysis`, which are separate Trail of Bits plugins and not in this entry.
+- CC-BY-SA-4.0 is share-alike. This catalog only references the repo, so nothing here is bound by it; do not paste upstream text into this README.
 
 ### Design
 
@@ -195,9 +247,27 @@ Reviewed on 2026-11-16 at 4dd9683 (release v1.0.0). Bumped on 2026-11-27 to 2b4a
 - An isolated marketplace install contained 2 skills, no hooks, agents or MCP servers. Always-on cost is about 700 tokens. One invocation costs about 3,400 tokens (`modern-web-guidance`) or 9,800 tokens (`chrome-extensions`).
 - `search "light dismiss dialog"` returned `light-dismiss-a-dialog` first, in about 1 s. `retrieve` returned the guide with `closedby="any"` and `::backdrop` styling.
 - The pin covers only `SKILL.md`. The skill runs `npx -y modern-web-guidance@latest`, so the CLI and guide corpus are unpinned and download from npm (16 MB unpacked) on first use. Node 22 or later.
-- Telemetry is on by default. A detached watchdog process posts each search query text, the retrieved guide IDs, OS, the detected agent and bucketed latency to `play.googleapis.com`. Set `DISABLE_TELEMETRY=1` in your shell profile to turn it off.
+- Telemetry is on by default. A detached watchdog process posts each search query text, the retrieved guide IDs, OS, the detected agent and bucketed latency to `play.googleapis.com`. Set `DISABLE_TELEMETRY=1` to turn it off. The `profiles.json` sync sets it for you (see [Core and extra](#core-and-extra)).
 - The skill tells the agent to run it first for all HTML/CSS/JS work and to end each response with a `### Modern Web Guidance` disclosure section.
 - Not tested: `legacy-scan` and the `chrome-extensions` skill.
+
+### Agent tooling
+
+| Plugin | What it adds | Upstream | License |
+| --- | --- | --- | --- |
+| `mcp-builder` | Anthropic's guide to building an MCP server in four steps: research, implement, review, evaluate. The TypeScript guide covers SDK v2 and keeps a v1 guide, with the migration codemod. A method for writing evaluation questions and a harness that runs them. | [anthropics/skills](https://github.com/anthropics/skills/tree/main/skills/mcp-builder) | Apache-2.0 |
+
+Reviewed on 2026-12-06 at c82f95b:
+
+- An isolated marketplace install contained 1 skill, no hooks, agents or MCP servers, and nothing outside its folder. Always-on cost is about 60 tokens. One invocation is about 1,770 tokens; each of the 5 reference guides adds 3,900 to 5,700 when read.
+- `evaluation.py` with `mcp<2` connected to a scratch stdio FastMCP server, listed its tool and loaded one task. The model call was not run: it bills the Anthropic API and needs `ANTHROPIC_API_KEY`.
+
+Known issues:
+
+- `evaluation.py` fails to import on `mcp` 2.x (`streamablehttp_client`). Install `mcp<2` in its venv. The Python guide also uses the 1.x `FastMCP` import, but tells the agent to read the python-sdk `main` README, which documents 2.x.
+- The default evaluation model, `claude-3-7-sonnet-20250219`, is retired. Always pass `--model`.
+- `-a` and `-e` take several values, so they swallow `evaluation.xml` when it comes last, as in every documented example. Repeated `-e` keeps only the last one. Put the XML file first and give one `-e` with all values.
+- May overlap `mcp-server-dev` in `claude-plugins-official`. Not compared in depth.
 
 ## Self-hosted services
 
@@ -228,13 +298,18 @@ Reviewed in full and left out. Each one was installed, read, and where possible 
 | [motiondivision/motion](https://github.com/motiondivision/motion) | A library, not a skill. Its skill folders are for contributors to the library. |
 | [remotion-dev/remotion](https://github.com/remotion-dev/remotion) | A library, not a skill. Use `remotion-skills` for the agent guidance. |
 | mattpocock/skills, the other 23 skills | 7 skills need `/setup-matt-pocock-skills` and an issue tracker, and together they are a workflow system that competes with GSD and superpowers. `tdd`, `writing-for-agents` and `domain-modeling` are good but overlap skills already installed. `grill-me` and `grill-with-docs` are one-line wrappers. The `misc/` git guardrail misses `git -C <dir> push` and `gh pr merge`. `in-progress/` is beta. |
+| [anthropics/skills](https://github.com/anthropics/skills) `webapp-testing` | 466 words of basic Playwright advice. Its `with_server.py` helper pipes the server's output and never reads it, so a server that logs about 1 MB froze. With `cd x && server` it stops only the shell and leaves the server listening. Examples write to `/mnt/user-data/outputs/`, a claude.ai path. The Playwright MCP covers the same ground. |
+| [anthropics/skills](https://github.com/anthropics/skills) `skill-creator` | Already in `claude-plugins-official` with identical files, except the `LICENSE.txt` copyright line. Install it from there. Following its own steps produces an empty benchmark. Its validator rejects valid Claude Code frontmatter such as `argument-hint`. |
+| [vercel-labs/agent-skills](https://github.com/vercel-labs/agent-skills) `react-best-practices` | No LICENSE file in the repo; MIT is only claimed in frontmatter. Misses Next 16 Cache Components and React 19 action hooks. Several memo and micro-optimisation rules are moot under React Compiler. The hydration-flicker rule causes the hydration warning it says it avoids. |
+| [supabase/agent-skills](https://github.com/supabase/agent-skills) `supabase-postgres-best-practices` | Mostly Postgres advice Claude already applies. Tested on Postgres 16: the security-definer RLS snippet fails with `permission denied for function`, and its "evaluated once" wrapper runs as a per-row SubPlan. The description lists pg_cron, pgmq, pgvector and triggers that no rule covers, so it fires on every SQL task. |
+| [obra/superpowers](https://github.com/obra/superpowers) `systematic-debugging` | Duplicates `diagnosing-bugs` and contradicts it: one hypothesis at a time instead of 3 to 5 ranked. Links to `superpowers:` skills that a standalone cut does not have. `find-polluter.sh` splits file names on spaces and exits 1 on success. Only `verification-before-completion` is kept. |
 
 ## Add a skill
 
 1. Install the candidate from its repo and read every `SKILL.md`. Run its scripts.
 2. Score it on substance, actionability, restraint, maintenance risk and overlap with what is already here.
 3. Add one entry to `.claude-plugin/marketplace.json`. Set `source.sha` to the current upstream HEAD. Use a `skills` array when the `SKILL.md` files are not under `skills/` or at the repo root. Use `git-subdir` when the plugin is a subfolder.
-4. Run `claude plugin validate .`.
+4. Add its name to `core` or `extra` in `profiles.json`, then run `claude plugin validate .` and `scripts/check-profiles.sh`.
 5. Add a row to this README, in the catalog or in the rejected table.
 
 ## Refresh pins

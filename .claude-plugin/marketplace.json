@@ -2,8 +2,8 @@
   "name": "skills-agents",
   "description": "Curated Claude Code skills, referenced from their upstream repos and pinned to a commit.",
   "owner": {
-    "name": "aorfevre",
-    "url": "https://github.com/aorfevre"
+    "name": "AlphaOscarFR",
+    "url": "https://github.com/AlphaOscarFR"
   },
   "plugins": [
     {
@@ -356,6 +356,25 @@
       }
     },
     {
+      "name": "verification-before-completion",
+      "description": "One skill from obra/superpowers. Run the proving command and read its output before any done, passing or fixed claim; a claim-vs-proof table; check agent reports against the diff. Markdown only, no hooks.",
+      "category": "engineering-practice",
+      "tags": [
+        "verification",
+        "testing",
+        "completion"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/obra/superpowers/tree/main/skills/verification-before-completion",
+      "source": {
+        "source": "git-subdir",
+        "url": "obra/superpowers",
+        "path": "skills/verification-before-completion",
+        "ref": "main",
+        "sha": "22f0b463e7a5e579904dd6211a520321035526f7"
+      }
+    },
+    {
       "name": "open-code-review",
       "description": "Alibaba open-code-review skills: deterministic file selection and per-language rules, then an LLM review per file group. Delegate mode needs no API key: ocr picks files and rules, Claude reviews. Needs the ocr CLI.",
       "category": "code-review",
@@ -395,6 +414,27 @@
         "path": "skills/security-audit",
         "ref": "main",
         "sha": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8"
+      }
+    },
+    {
+      "name": "static-analysis",
+      "description": "Trail of Bits static analysis: CodeQL taint tracking, Semgrep with curated rulesets, merged SARIF output and a SARIF parsing skill. Needs semgrep and/or codeql, jq, uv. Semgrep runs with --metrics=off. Known bug: run-scans.sh shell-expands include globs, so scans from a project root can silently skip files.",
+      "category": "security",
+      "tags": [
+        "security",
+        "sast",
+        "semgrep",
+        "codeql",
+        "sarif"
+      ],
+      "license": "CC-BY-SA-4.0",
+      "homepage": "https://github.com/trailofbits/skills/tree/main/plugins/static-analysis",
+      "source": {
+        "source": "git-subdir",
+        "url": "trailofbits/skills",
+        "path": "plugins/static-analysis",
+        "ref": "main",
+        "sha": "149d7b21f4067765b82e67029730b42d228ef4b4"
       }
     },
     {
@@ -439,6 +479,25 @@
         "repo": "GoogleChrome/modern-web-guidance",
         "ref": "main",
         "sha": "2b4aa13a72dd47cd135b06ce5abfccd92e19b24f"
+      }
+    },
+    {
+      "name": "mcp-builder",
+      "description": "Anthropic mcp-builder skill: research, implement, review and evaluate an MCP server. TypeScript guide covers SDK v1 and v2. Python guide and evaluation.py target mcp<2 and default to a retired model; pass --model.",
+      "category": "agent-tooling",
+      "tags": [
+        "mcp",
+        "tooling",
+        "evaluation"
+      ],
+      "license": "Apache-2.0",
+      "homepage": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder",
+      "source": {
+        "source": "git-subdir",
+        "url": "anthropics/skills",
+        "path": "skills/mcp-builder",
+        "ref": "main",
+        "sha": "c82f95bc9d46711013adb11f692bcd915f559ce0"
       }
     }
   ]
