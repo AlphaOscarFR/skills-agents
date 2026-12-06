@@ -20,6 +20,7 @@ jq --argjson extras "$extras" '
     else . end
   | .marketplace.name as $mk
   | {
+      env: (.env // {}),
       extraKnownMarketplaces: { ($mk): { source: .marketplace.source } },
       enabledPlugins: ((.core + $extras) | map({ key: "\(.)@\($mk)", value: true }) | from_entries)
     }' "$PROFILES"

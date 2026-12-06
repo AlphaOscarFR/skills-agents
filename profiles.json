@@ -4,6 +4,12 @@
     "name": "skills-agents",
     "source": { "source": "github", "repo": "AlphaOscarFR/skills-agents" }
   },
+  "env": {
+    "DISABLE_TELEMETRY": "1"
+  },
+  "envReasons": {
+    "DISABLE_TELEMETRY": "modern-web-guidance (core) runs an npx CLI that posts every search query, the retrieved guide IDs, OS and agent to play.googleapis.com unless this is set."
+  },
   "core": [
     "diagnosing-bugs",
     "codebase-design",

@@ -16,6 +16,8 @@ problems="$(jq -rn --slurpfile m "$MANIFEST" --slurpfile p "$PROFILES" '
       ($tiered | group_by(.)[] | select(length > 1) | "listed more than once: \(.[0])"),
       ($tiered[] | select(. as $n | $catalog | index($n) | not) | "not in the catalog: \(.)"),
       ($catalog[] | select(. as $n | $tiered | index($n) | not) | "in no tier: \(.)"),
+      (($p[0].env // {}) | keys[] | select(. as $k | ($p[0].envReasons // {}) | has($k) | not)
+        | "env \(.) has no entry in envReasons"),
       (if $p[0].marketplace.name != $m[0].name
        then "marketplace name \($p[0].marketplace.name) != \($m[0].name)" else empty end)
     ]

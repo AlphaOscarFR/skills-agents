@@ -45,6 +45,8 @@ To have a plugin in every project without a per-project entry, put the same two 
 
 gb-companion reads `profiles.json` to keep machines and repos in sync. A new core plugin reaches every repo through that sync; a new extra plugin reaches only the repos that add it.
 
+The sync also writes `env` from `profiles.json` into the settings `env` block, which Claude Code passes to every session and the commands it runs. It currently sets `DISABLE_TELEMETRY=1`, because the core `modern-web-guidance` CLI sends each search query to Google unless it is set. Each `env` key needs a matching `envReasons` entry saying why it is there.
+
 `scripts/profile-settings.sh` prints the settings fragment for core plus the extras you name. Merge it into a repo's `.claude/settings.json`:
 
 ```bash
@@ -52,7 +54,7 @@ scripts/profile-settings.sh              # core only
 scripts/profile-settings.sh seo ai-seo   # core + two extras
 ```
 
-`scripts/check-profiles.sh` fails when a catalog plugin is in no tier, is listed twice, or a tier names a plugin that is not in the catalog.
+`scripts/check-profiles.sh` fails when a catalog plugin is in no tier, is listed twice, a tier names a plugin that is not in the catalog, or an `env` key has no `envReasons` entry.
 
 ## Catalog
 
@@ -245,7 +247,7 @@ Reviewed on 2026-11-16 at 4dd9683 (release v1.0.0). Bumped on 2026-11-27 to 2b4a
 - An isolated marketplace install contained 2 skills, no hooks, agents or MCP servers. Always-on cost is about 700 tokens. One invocation costs about 3,400 tokens (`modern-web-guidance`) or 9,800 tokens (`chrome-extensions`).
 - `search "light dismiss dialog"` returned `light-dismiss-a-dialog` first, in about 1 s. `retrieve` returned the guide with `closedby="any"` and `::backdrop` styling.
 - The pin covers only `SKILL.md`. The skill runs `npx -y modern-web-guidance@latest`, so the CLI and guide corpus are unpinned and download from npm (16 MB unpacked) on first use. Node 22 or later.
-- Telemetry is on by default. A detached watchdog process posts each search query text, the retrieved guide IDs, OS, the detected agent and bucketed latency to `play.googleapis.com`. Set `DISABLE_TELEMETRY=1` in your shell profile to turn it off.
+- Telemetry is on by default. A detached watchdog process posts each search query text, the retrieved guide IDs, OS, the detected agent and bucketed latency to `play.googleapis.com`. Set `DISABLE_TELEMETRY=1` to turn it off. The `profiles.json` sync sets it for you (see [Core and extra](#core-and-extra)).
 - The skill tells the agent to run it first for all HTML/CSS/JS work and to end each response with a `### Modern Web Guidance` disclosure section.
 - Not tested: `legacy-scan` and the `chrome-extensions` skill.
 
