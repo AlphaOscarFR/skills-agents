@@ -499,6 +499,27 @@
         "ref": "main",
         "sha": "c82f95bc9d46711013adb11f692bcd915f559ce0"
       }
+    },
+    {
+      "name": "humaniseur-fr",
+      "description": "French-only anti-AI-writing skill: 38 measured French patterns (« crucial », « également », « notamment », anglicisms like « faire du sens », -ant participle clauses, em dashes, guillemet typography, uniform rhythm), a three-signal density rule and a one-pass limit. Prose only, no scripts.",
+      "category": "writing",
+      "tags": [
+        "writing",
+        "french",
+        "ai-writing",
+        "copy",
+        "humanizer"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/samber/cc-skills/tree/main/skills/humaniseur-fr",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/samber/cc-skills.git",
+        "path": "skills/humaniseur-fr",
+        "ref": "main",
+        "sha": "e5d716ee487337a59875121469094e8fa0e84fbe"
+      }
     }
   ]
 }
