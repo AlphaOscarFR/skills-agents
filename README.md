@@ -308,7 +308,7 @@ Reviewed in full and left out. Each one was installed, read, and where possible 
 
 1. Install the candidate from its repo and read every `SKILL.md`. Run its scripts.
 2. Score it on substance, actionability, restraint, maintenance risk and overlap with what is already here.
-3. Add one entry to `.claude-plugin/marketplace.json`. Set `source.sha` to the current upstream HEAD. Use a `skills` array when the `SKILL.md` files are not under `skills/` or at the repo root. Use `git-subdir` when the plugin is a subfolder.
+3. Add one entry to `.claude-plugin/marketplace.json`. Set `source.sha` to the current upstream HEAD. Use a `skills` array when the `SKILL.md` files are not under `skills/` or at the repo root. Use `git-subdir` when the plugin is a subfolder, else `url`. Always give the full `https://github.com/<owner>/<repo>.git` URL: Claude Code clones `owner/repo` shorthand and `github` sources over SSH, which fails on machines without a GitHub SSH key, such as the msa2 sync host. `scripts/check-profiles.sh` rejects anything else.
 4. Add its name to `core` or `extra` in `profiles.json`, then run `claude plugin validate .` and `scripts/check-profiles.sh`.
 5. Add a row to this README, in the catalog or in the rejected table.
 
