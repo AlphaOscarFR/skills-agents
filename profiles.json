@@ -2,7 +2,10 @@
   "description": "Which catalog plugins every AlphaOscarFR repo and machine gets (core) and which a repo opts into by name (extra). Every plugin in .claude-plugin/marketplace.json is in exactly one tier; scripts/check-profiles.sh enforces it. gb-companion reads this file to sync machines and repos.",
   "marketplace": {
     "name": "skills-agents",
-    "source": { "source": "github", "repo": "AlphaOscarFR/skills-agents" }
+    "source": {
+      "source": "github",
+      "repo": "AlphaOscarFR/skills-agents"
+    }
   },
   "env": {
     "DISABLE_TELEMETRY": "1"
@@ -16,7 +19,8 @@
     "grilling",
     "verification-before-completion",
     "security-audit",
-    "modern-web-guidance"
+    "modern-web-guidance",
+    "impeccable"
   ],
   "extra": [
     "product-launch-motion",
@@ -36,7 +40,6 @@
     "wizard",
     "open-code-review",
     "static-analysis",
-    "impeccable",
     "mcp-builder"
   ]
 }
