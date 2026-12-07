@@ -236,6 +236,19 @@ Reviewed on 2026-10-26 at 6743a34 (skill 4.7.1, engine 0.1.17):
 - Installed size is 2.2 MB, with a 1.1 MB font index and a 550 KB browser script. Always-on cost is about 2,200 tokens. One invocation costs about 5,900 tokens.
 - Maintenance risk: upstream releases a new engine every few days. An old pin works only while its engine release stays published.
 
+### Writing
+
+| Plugin | What it adds | Upstream | License |
+| --- | --- | --- | --- |
+| `humaniseur-fr` | French-only review of AI writing patterns. 38 patterns measured on French text, not translated from English: « crucial », « également », « notamment », anglicisms such as « faire du sens », clauses in -ant, em dashes, guillemet and apostrophe typography, uniform rhythm. A three-signal density rule, a one-pass limit and a register guard against over-correcting. | [samber/cc-skills](https://github.com/samber/cc-skills/tree/main/skills/humaniseur-fr) | MIT |
+
+Reviewed on 2026-12-07 at e5d716e (skill 1.1.3):
+
+- Prose only, one `SKILL.md` of 623 lines and an `evals/evals.json`. No scripts, hooks or network calls. The upstream `plugin.json` declares no components, so the `git-subdir` entry loads the one skill.
+- Tested blind against an unguided reviewer on five pages of a French marketing site, judged by a third model: it found about three times as many real tells (43 against 14) and won 47.5 to 41 out of 60.
+- Weak spot: it rewrites by default and four of its 43 rewrites dropped a caveat the page needed. Pair it with a truthfulness pass on every rewrite.
+- No English counterpart is in the catalog. Upstream points English text to its `humanizer-en-asd-ste100` skill, not reviewed.
+
 ### Web platform
 
 | Plugin | What it adds | Upstream | License |

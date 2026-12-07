@@ -40,6 +40,7 @@
     "wizard",
     "open-code-review",
     "static-analysis",
-    "mcp-builder"
+    "mcp-builder",
+    "humaniseur-fr"
   ]
 }
