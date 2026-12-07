@@ -19,8 +19,8 @@
       "license": "MIT",
       "homepage": "https://github.com/AbubakrChan/product-launch-motion",
       "source": {
-        "source": "github",
-        "repo": "AbubakrChan/product-launch-motion",
+        "source": "url",
+        "url": "https://github.com/AbubakrChan/product-launch-motion.git",
         "ref": "main",
         "sha": "951d6149d2748a15058f79dcf8e8c4bf00824121"
       }
@@ -38,8 +38,8 @@
       "license": "MIT",
       "homepage": "https://github.com/Barty-Bart/motion-graphics",
       "source": {
-        "source": "github",
-        "repo": "Barty-Bart/motion-graphics",
+        "source": "url",
+        "url": "https://github.com/Barty-Bart/motion-graphics.git",
         "ref": "main",
         "sha": "c309902c177f21da1ec296a9cbb642944c9211c0"
       }
@@ -58,7 +58,7 @@
       "homepage": "https://github.com/cth9191/animate",
       "source": {
         "source": "git-subdir",
-        "url": "cth9191/animate",
+        "url": "https://github.com/cth9191/animate.git",
         "path": "plugins/animate",
         "ref": "main",
         "sha": "7e5eb56feb2dd573f890e1b7b34748af43d58263"
@@ -77,8 +77,8 @@
       "license": "Apache-2.0",
       "homepage": "https://hyperframes.heygen.com",
       "source": {
-        "source": "github",
-        "repo": "heygen-com/hyperframes",
+        "source": "url",
+        "url": "https://github.com/heygen-com/hyperframes.git",
         "ref": "main",
         "sha": "2905162d925fc87fb8242e24ed0bbf025d307ea1"
       }
@@ -95,8 +95,8 @@
       ],
       "homepage": "https://github.com/remotion-dev/skills",
       "source": {
-        "source": "github",
-        "repo": "remotion-dev/skills",
+        "source": "url",
+        "url": "https://github.com/remotion-dev/skills.git",
         "ref": "main",
         "sha": "32b241b97f4e0e4ab61fe9a41b05e6e64503f8c5"
       }
@@ -113,8 +113,8 @@
       "license": "MIT",
       "homepage": "https://github.com/greensock/gsap-skills",
       "source": {
-        "source": "github",
-        "repo": "greensock/gsap-skills",
+        "source": "url",
+        "url": "https://github.com/greensock/gsap-skills.git",
         "ref": "main",
         "sha": "aed9cfd3277740755f6bfc1155c7aa645403b760"
       }
@@ -132,8 +132,8 @@
       "license": "MIT",
       "homepage": "https://github.com/LottieFiles/motion-design-skill",
       "source": {
-        "source": "github",
-        "repo": "LottieFiles/motion-design-skill",
+        "source": "url",
+        "url": "https://github.com/LottieFiles/motion-design-skill.git",
         "ref": "main",
         "sha": "f9a8a041b85185ee4881b3471d3415e939aac772"
       }
@@ -152,7 +152,7 @@
       "homepage": "https://github.com/pixel-point/animate-text/tree/main/skills/animate-text",
       "source": {
         "source": "git-subdir",
-        "url": "pixel-point/animate-text",
+        "url": "https://github.com/pixel-point/animate-text.git",
         "path": "skills/animate-text",
         "ref": "main",
         "sha": "0f783e459d62d851b7e5308e0596fa5fbac00c7e"
@@ -172,8 +172,8 @@
       "license": "MIT",
       "homepage": "https://github.com/AgriciDaniel/claude-seo",
       "source": {
-        "source": "github",
-        "repo": "AgriciDaniel/claude-seo",
+        "source": "url",
+        "url": "https://github.com/AgriciDaniel/claude-seo.git",
         "ref": "main",
         "sha": "4b99de2f7de7e7d5247042e5fb5b4ea9368ef734"
       }
@@ -191,7 +191,7 @@
       "homepage": "https://github.com/coreyhaines31/marketingskills/tree/main/skills/ai-seo",
       "source": {
         "source": "git-subdir",
-        "url": "coreyhaines31/marketingskills",
+        "url": "https://github.com/coreyhaines31/marketingskills.git",
         "path": "skills/ai-seo",
         "ref": "main",
         "sha": "1efedbc5148b54b2f0f6c6c9fe0be62e151c7fff"
@@ -209,7 +209,7 @@
       "homepage": "https://github.com/coreyhaines31/marketingskills/tree/main/skills/site-architecture",
       "source": {
         "source": "git-subdir",
-        "url": "coreyhaines31/marketingskills",
+        "url": "https://github.com/coreyhaines31/marketingskills.git",
         "path": "skills/site-architecture",
         "ref": "main",
         "sha": "1efedbc5148b54b2f0f6c6c9fe0be62e151c7fff"
@@ -228,7 +228,7 @@
       "homepage": "https://github.com/coreyhaines31/marketingskills/tree/main/skills/seo-audit",
       "source": {
         "source": "git-subdir",
-        "url": "coreyhaines31/marketingskills",
+        "url": "https://github.com/coreyhaines31/marketingskills.git",
         "path": "skills/seo-audit",
         "ref": "main",
         "sha": "1efedbc5148b54b2f0f6c6c9fe0be62e151c7fff"
@@ -252,7 +252,7 @@
       ],
       "source": {
         "source": "git-subdir",
-        "url": "kostja94/marketing-skills",
+        "url": "https://github.com/kostja94/marketing-skills.git",
         "path": "skills/seo/technical",
         "ref": "main",
         "sha": "8dd89c57395e4dbe079f0387a495c6b9795818a2"
@@ -273,7 +273,7 @@
       "homepage": "https://github.com/morluto/rea/tree/main/.agents/skills/reverse-engineer-anything",
       "source": {
         "source": "git-subdir",
-        "url": "morluto/rea",
+        "url": "https://github.com/morluto/rea.git",
         "path": ".agents/skills/reverse-engineer-anything",
         "ref": "main",
         "sha": "7b15762d09acf3d4ffb937f55ec1b54e7db5fbfa"
@@ -292,7 +292,7 @@
       "homepage": "https://github.com/mattpocock/skills/tree/main/skills/engineering/diagnosing-bugs",
       "source": {
         "source": "git-subdir",
-        "url": "mattpocock/skills",
+        "url": "https://github.com/mattpocock/skills.git",
         "path": "skills/engineering/diagnosing-bugs",
         "ref": "main",
         "sha": "49dd158d1076134a641b33efb035946536778336"
@@ -311,7 +311,7 @@
       "homepage": "https://github.com/mattpocock/skills/tree/main/skills/engineering/codebase-design",
       "source": {
         "source": "git-subdir",
-        "url": "mattpocock/skills",
+        "url": "https://github.com/mattpocock/skills.git",
         "path": "skills/engineering/codebase-design",
         "ref": "main",
         "sha": "49dd158d1076134a641b33efb035946536778336"
@@ -330,7 +330,7 @@
       "homepage": "https://github.com/mattpocock/skills/tree/main/skills/productivity/grilling",
       "source": {
         "source": "git-subdir",
-        "url": "mattpocock/skills",
+        "url": "https://github.com/mattpocock/skills.git",
         "path": "skills/productivity/grilling",
         "ref": "main",
         "sha": "49dd158d1076134a641b33efb035946536778336"
@@ -349,7 +349,7 @@
       "homepage": "https://github.com/mattpocock/skills/tree/main/skills/engineering/wizard",
       "source": {
         "source": "git-subdir",
-        "url": "mattpocock/skills",
+        "url": "https://github.com/mattpocock/skills.git",
         "path": "skills/engineering/wizard",
         "ref": "main",
         "sha": "49dd158d1076134a641b33efb035946536778336"
@@ -368,7 +368,7 @@
       "homepage": "https://github.com/obra/superpowers/tree/main/skills/verification-before-completion",
       "source": {
         "source": "git-subdir",
-        "url": "obra/superpowers",
+        "url": "https://github.com/obra/superpowers.git",
         "path": "skills/verification-before-completion",
         "ref": "main",
         "sha": "22f0b463e7a5e579904dd6211a520321035526f7"
@@ -391,7 +391,7 @@
       ],
       "source": {
         "source": "git-subdir",
-        "url": "alibaba/open-code-review",
+        "url": "https://github.com/alibaba/open-code-review.git",
         "path": "skills",
         "ref": "main",
         "sha": "4a3844c42fe07eabe5ca47cdd4c07b7a5d232544"
@@ -410,7 +410,7 @@
       "homepage": "https://github.com/cloudflare/security-audit-skill/tree/main/skills/security-audit",
       "source": {
         "source": "git-subdir",
-        "url": "cloudflare/security-audit-skill",
+        "url": "https://github.com/cloudflare/security-audit-skill.git",
         "path": "skills/security-audit",
         "ref": "main",
         "sha": "c1c8a8c1471069fb0e188eeaff69b8e8db6564a8"
@@ -431,7 +431,7 @@
       "homepage": "https://github.com/trailofbits/skills/tree/main/plugins/static-analysis",
       "source": {
         "source": "git-subdir",
-        "url": "trailofbits/skills",
+        "url": "https://github.com/trailofbits/skills.git",
         "path": "plugins/static-analysis",
         "ref": "main",
         "sha": "149d7b21f4067765b82e67029730b42d228ef4b4"
@@ -451,7 +451,7 @@
       "homepage": "https://github.com/pbakaus/impeccable/tree/main/plugin/skills/impeccable",
       "source": {
         "source": "git-subdir",
-        "url": "pbakaus/impeccable",
+        "url": "https://github.com/pbakaus/impeccable.git",
         "path": "plugin/skills",
         "ref": "main",
         "sha": "6743a347db6229848348024388033e830ae4af42"
@@ -475,8 +475,8 @@
       "license": "Apache-2.0",
       "homepage": "https://github.com/GoogleChrome/modern-web-guidance",
       "source": {
-        "source": "github",
-        "repo": "GoogleChrome/modern-web-guidance",
+        "source": "url",
+        "url": "https://github.com/GoogleChrome/modern-web-guidance.git",
         "ref": "main",
         "sha": "2b4aa13a72dd47cd135b06ce5abfccd92e19b24f"
       }
@@ -494,7 +494,7 @@
       "homepage": "https://github.com/anthropics/skills/tree/main/skills/mcp-builder",
       "source": {
         "source": "git-subdir",
-        "url": "anthropics/skills",
+        "url": "https://github.com/anthropics/skills.git",
         "path": "skills/mcp-builder",
         "ref": "main",
         "sha": "c82f95bc9d46711013adb11f692bcd915f559ce0"

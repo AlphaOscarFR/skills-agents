@@ -18,7 +18,7 @@ for ((i = 0; i < count; i++)); do
   type="$(jq -r ".plugins[$i].source.source // empty" "$MANIFEST")"
   case "$type" in
     github) repo="$(jq -r ".plugins[$i].source.repo" "$MANIFEST")" ;;
-    git-subdir) repo="$(jq -r ".plugins[$i].source.url" "$MANIFEST" | sed -E 's#^https://github.com/##; s#\.git$##')" ;;
+    git-subdir | url) repo="$(jq -r ".plugins[$i].source.url" "$MANIFEST" | sed -E 's#^https://github.com/##; s#\.git$##')" ;;
     *) continue ;;
   esac
   ref="$(jq -r ".plugins[$i].source.ref // \"HEAD\"" "$MANIFEST")"

@@ -18,6 +18,9 @@ problems="$(jq -rn --slurpfile m "$MANIFEST" --slurpfile p "$PROFILES" '
       ($catalog[] | select(. as $n | $tiered | index($n) | not) | "in no tier: \(.)"),
       (($p[0].env // {}) | keys[] | select(. as $k | ($p[0].envReasons // {}) | has($k) | not)
         | "env \(.) has no entry in envReasons"),
+      ($m[0].plugins[] | select((.source.url // "") | test("^https://github\\.com/[^/]+/[^/]+\\.git$") | not)
+        | "source of \(.name) is not an https://github.com/<owner>/<repo>.git URL (shorthand clones over SSH)"),
+      ($m[0].plugins[] | select((.source.sha // "") | test("^[0-9a-f]{40}$") | not) | "\(.name) has no 40-hex sha pin"),
       (if $p[0].marketplace.name != $m[0].name
        then "marketplace name \($p[0].marketplace.name) != \($m[0].name)" else empty end)
     ]
