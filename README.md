@@ -236,6 +236,16 @@ Reviewed on 2026-10-26 at 6743a34 (skill 4.7.1, engine 0.1.17):
 - Installed size is 2.2 MB, with a 1.1 MB font index and a 550 KB browser script. Always-on cost is about 2,200 tokens. One invocation costs about 5,900 tokens.
 - Maintenance risk: upstream releases a new engine every few days. An old pin works only while its engine release stays published.
 
+| Plugin | What it adds | Upstream | License |
+| --- | --- | --- | --- |
+| `interrupt-ui` | Interrupts every animation halfway and fixes the ones that jump, restart, ignore clicks or block the page. A concrete test list (reverse mid-open, five toggles a second, Escape, click-through while closing, grab a moving drawer) and a cause-to-fix table: keyframes to transitions with `@starting-style`, stale `key`s, `isAnimating` guards, `AnimatePresence mode="wait"`, overlays that keep catching clicks, stale timeouts, springs from the current velocity. | [emilkowalski/skills](https://github.com/emilkowalski/skills/tree/main/skills/interrupt-ui) | MIT |
+
+Reviewed on 2026-12-09 at fba220c:
+
+- Prose only, one `SKILL.md` of 70 lines. No scripts, hooks or network calls. The `git-subdir` entry loads this one skill; the other 21 skills in the upstream repo are not reviewed.
+- Its first reply on a bare invocation is a fixed one-line greeting. Give it a task in the same message.
+- It drives the app in a browser and reads computed styles frame by frame. Its own rule limits that to demo data on a local or test environment.
+
 ### Writing
 
 | Plugin | What it adds | Upstream | License |

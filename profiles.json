@@ -41,6 +41,7 @@
     "open-code-review",
     "static-analysis",
     "mcp-builder",
-    "humaniseur-fr"
+    "humaniseur-fr",
+    "interrupt-ui"
   ]
 }
