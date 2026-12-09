@@ -520,6 +520,27 @@
         "ref": "main",
         "sha": "e5d716ee487337a59875121469094e8fa0e84fbe"
       }
+    },
+    {
+      "name": "interrupt-ui",
+      "description": "Emil Kowalski's interrupt-ui skill: interrupt every animation halfway (reverse mid-open, five toggles a second, Escape, click-through while closing, grab a moving drawer), find the ones that jump, restart, ignore clicks or block the page, and fix the cause: keyframes to transitions, stale keys, isAnimating guards, AnimatePresence mode=\"wait\", lingering overlays, stale timeouts, springs from current velocity. Prose only, no scripts.",
+      "category": "design",
+      "tags": [
+        "animation",
+        "motion",
+        "ui",
+        "interruptible",
+        "polish"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/emilkowalski/skills/tree/main/skills/interrupt-ui",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/emilkowalski/skills.git",
+        "path": "skills/interrupt-ui",
+        "ref": "main",
+        "sha": "fba220cc17cf5699e925e6b7eac006c36eed0d00"
+      }
     }
   ]
 }
