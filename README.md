@@ -278,9 +278,9 @@ Reviewed on 2026-11-16 at 4dd9683 (release v1.0.0). Bumped on 2026-11-27 to 2b4a
 
 | Plugin | What it adds | Upstream | License |
 | --- | --- | --- | --- |
-| `owner-skills` | The owner's own workflow: `/fix-red-prs` (one subagent per red PR, fix, wait for green, merge; conflicts always resolved, Tier C stays his merge), `/merge` (ship one PR), `/needs-me` and `/unhold` (walk gb's Needs you and held items one at a time, applying each answer through gb). | [AlphaOscarFR/owner-skills](https://github.com/AlphaOscarFR/owner-skills) (private) | none |
+| `owner-skills` | The owner's own workflow: `/fix-red-prs` (one subagent per red PR, fix, wait for green, merge; conflicts always resolved, Tier C stays his merge), `/merge` (ship one PR), `/needs-me` and `/unhold` (walk gb's Needs you and held items one at a time, applying each answer through gb), `/perfect` (universal execution-bar modifier pushing any agent to 10x ambition, craft and verified delivery). | [AlphaOscarFR/owner-skills](https://github.com/AlphaOscarFR/owner-skills) (private) | none |
 
-Added on 2026-12-09 at c1d6907, core:
+Added on 2026-12-09 at c1d6907, core; bumped on 2026-12-10 to 364d23b (`/perfect`):
 
 - Our own repo, not a third-party upstream, so the review is the owner's use, not a score. It is private: a machine needs GitHub access to AlphaOscarFR over HTTPS. The msa2 sync host has it through `gh auth git-credential`.
 - An isolated marketplace install contained the 4 skills and the `fix-red-prs` listing script, which ran from the installed copy.

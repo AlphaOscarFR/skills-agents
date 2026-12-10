@@ -544,7 +544,7 @@
     },
     {
       "name": "owner-skills",
-      "description": "Owner workflow skills, private repo: /fix-red-prs (one subagent per red PR: fix, wait for green, merge; conflicts always fixed, Tier C stays his merge), /merge (ship one PR), /needs-me and /unhold (walk gb's Needs you and held items one at a time, applying each answer through gb).",
+      "description": "Owner workflow skills, private repo: /fix-red-prs (one subagent per red PR: fix, wait for green, merge; conflicts always fixed, Tier C stays his merge), /merge (ship one PR), /needs-me and /unhold (walk gb's Needs you and held items one at a time, applying each answer through gb), /perfect (elevate any task to maximum ambition, craft and execution efficiency).",
       "category": "workflow",
       "tags": [
         "github",
@@ -559,7 +559,7 @@
         "source": "url",
         "url": "https://github.com/AlphaOscarFR/owner-skills.git",
         "ref": "main",
-        "sha": "c1d690712386298e92da01d36f2c3dc9201c0446"
+        "sha": "364d23b7fbe80e7578c082d52a6c1a7ec16c3484"
       }
     }
   ]
