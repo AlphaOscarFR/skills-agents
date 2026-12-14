@@ -171,6 +171,25 @@ Known issues:
 - The description matches every success claim, commit and PR, so it fires often. It overlaps a "run the checks before you say done" rule in a CLAUDE.md, but adds the proof table.
 - The tone is harsh: it calls a skipped check "lying".
 
+The `skills/` folder of [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail), core. The full plugin's hooks are left out: a SessionStart, SubagentStart and UserPromptSubmit hook that inject the ruleset and a codebase map into every session and subagent, a band UI module above the prompt, a per-project cost CSV under `~/.config/ponytail/` with an optional webhook, and a statusline setup nudge.
+
+| Plugin | What it adds | Upstream | License |
+| --- | --- | --- | --- |
+| `ponytail` | Lazy senior dev mode, 592 words: the smallest change that fully solves the task. A 6-step ladder (skip it, reuse the codebase, stdlib, installed dependency, one line, minimum code), but finish every caller, test and fixture the change breaks. Never cut validation, data-loss error handling, security or accessibility. Non-trivial logic leaves one small test. Deferrals are marked `shortcut: <limit>, <when to upgrade>`. Levels `lite`, `full`, `ultra`. Also `/ponytail-review` (reads the code a change touches, not only the diff), `/ponytail-audit` (whole repo, ranked), `/ponytail-debt` (lists `shortcut:` comments), `/ponytail-task-to-pr`, `/ponytail-help`, `/ponytail-gain`. | [skills/](https://github.com/DietrichGebert/ponytail/tree/main/skills) | MIT |
+
+Added on 2026-12-14 at 5cc6136 (after release v5.4.0):
+
+- An isolated marketplace install contained the 7 skills and the upstream `skills/plugin.json`; no hooks, agents or MCP servers. The upstream `"skills": "."` is not picked up, so the entry sets `skills: ["."]`. Always-on cost is about 830 tokens. One invocation is about 1,100 tokens (`ponytail`) to 2,800 (`ponytail-task-to-pr`).
+- `SKILL.md` files only: no scripts, no network calls. `/ponytail-task-to-pr` commits, pushes, opens a PR and posts review comments with `gh`. Its description says to run it only when called by name; it never merges.
+
+Known issues:
+
+- Without the SessionStart hook, `ponytail` is not on by default: it fires on its description ("any coding task") or `/ponytail`. The level set by `/ponytail lite|full|ultra` lasts only for the conversation.
+- `/ponytail-help` documents `/ponytail band`, which needs the hooks and does nothing here.
+- "Lazy" pulls against a CLAUDE.md that asks for structural fixes beyond the request. The skill keeps the codebase's structure and does not cut tests or safety, but it pushes back on unrequested refactors.
+- `/ponytail-review` and `/ponytail-audit` overlap `open-code-review`, `security-audit` and the built-in `/code-review`. Not compared in depth.
+- The benchmark numbers in the upstream README are the author's own and were not reproduced.
+
 ### Code review
 
 | Plugin | What it adds | Upstream | License |

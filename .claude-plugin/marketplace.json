@@ -375,6 +375,29 @@
       }
     },
     {
+      "name": "ponytail",
+      "description": "Dietrich Gebert ponytail skills only: lazy senior dev mode (smallest complete change, reuse before writing, never cut validation, security or tests), plus /ponytail-review, /ponytail-audit, /ponytail-debt and /ponytail-task-to-pr. Upstream hooks, band UI, task ledger and statusline left out.",
+      "category": "engineering-practice",
+      "tags": [
+        "yagni",
+        "simplicity",
+        "code-review",
+        "audit"
+      ],
+      "license": "MIT",
+      "homepage": "https://github.com/DietrichGebert/ponytail/tree/main/skills",
+      "source": {
+        "source": "git-subdir",
+        "url": "https://github.com/DietrichGebert/ponytail.git",
+        "path": "skills",
+        "ref": "main",
+        "sha": "5cc61361772831d090f2f4c37129580d3be692ff"
+      },
+      "skills": [
+        "."
+      ]
+    },
+    {
       "name": "open-code-review",
       "description": "Alibaba open-code-review skills: deterministic file selection and per-language rules, then an LLM review per file group. Delegate mode needs no API key: ocr picks files and rules, Claude reviews. Needs the ocr CLI.",
       "category": "code-review",
